@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24D3C3"/><stop offset="1" stop-color="#0E8F86"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#bg)"/><g transform="translate(71.68 71.68) scale(0.86)">
+<defs>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<ellipse cx="512" cy="935" rx="150" ry="24" fill="#000" opacity="0.22" filter="url(#sh)"/>
+<path d="M512 905 C430 805 250 645 250 420 A262 262 0 0 1 774 420 C774 645 594 805 512 905 Z" fill="#FFFFFF"/>
+<circle cx="512" cy="420" r="178" fill="#0B2545"/>
+<g transform="translate(512 420) rotate(45)">
+  <rect x="-24" y="-40" width="48" height="190" rx="24" fill="#FFFFFF"/>
+  <circle cx="0" cy="-62" r="66" fill="#FFFFFF"/>
+  <rect x="-26" y="-150" width="52" height="86" rx="6" fill="#0B2545"/>
+</g>
+<path transform="translate(778 214)" d="M0 -70 C9 -24 24 -9 70 0 C24 9 9 24 0 70 C-9 24 -24 9 -70 0 C-24 -9 -9 -24 0 -70 Z" fill="#FFC93C"/>
+</g></svg>

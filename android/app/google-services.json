@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "338871750866",
+    "project_id": "skillnear-74bd9",
+    "storage_bucket": "skillnear-74bd9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:338871750866:android:b583b049a71ceb347f9d0b",
+        "android_client_info": {
+          "package_name": "com.example.skillnear"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXV8kzrOXAuZa8CVuF6oRLjOJRPd94lgE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:338871750866:android:19611916bbc6fd377f9d0b",
+        "android_client_info": {
+          "package_name": "com.namakamu.skillnear"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXV8kzrOXAuZa8CVuF6oRLjOJRPd94lgE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

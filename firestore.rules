@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Profil pengguna. Status verifikasi hanya boleh jadi "Terverifikasi" oleh admin (lewat Console).
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if isMe(uid) && request.resource.data.verification == 'Belum';
+      allow update: if isMe(uid) &&
+        (request.resource.data.verification == resource.data.verification ||
+         request.resource.data.verification == 'Menunggu');
+      match /blocked/{other} { allow read, write: if isMe(uid); }
+      // Foto identitas (KTP/selfie): hanya pemilik; admin memeriksa lewat Firebase Console.
+      match /private/{doc} { allow read, write: if isMe(uid); }
+    }
+
+    // Katalog jasa. Pemilik mengelola jasanya; pengguna lain hanya boleh memperbarui rating/jumlah ulasan.
+    // CATATAN: "isSample == true" hanya untuk mengisi data contoh. Hapus baris itu setelah seeding.
+    match /services/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && (request.resource.data.ownerId == request.auth.uid || request.resource.data.isSample == true);
+      allow update: if signedIn() && (resource.data.ownerId == request.auth.uid ||
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'reviewCount']));
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+
+      match /reviews/{rid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && request.resource.data.authorId == request.auth.uid;
+      }
+    }
+
+    // Pesanan: hanya pelanggan dan penyedia terkait yang boleh membaca/mengubah.
+    match /bookings/{id} {
+      allow read: if signedIn() && (resource.data.customerId == request.auth.uid || resource.data.providerId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.customerId == request.auth.uid && request.resource.data.status == 'menunggu';
+      allow update: if signedIn() && (resource.data.customerId == request.auth.uid || resource.data.providerId == request.auth.uid);
+
+      // Alamat lengkap: pelanggan selalu; penyedia hanya setelah pesanan diterima/selesai (privasi).
+      match /private/{doc} {
+        allow create: if signedIn() && request.resource.data.customerId == request.auth.uid;
+        allow read: if signedIn() && (
+          resource.data.customerId == request.auth.uid ||
+          (resource.data.providerId == request.auth.uid &&
+           get(/databases/$(database)/documents/bookings/$(id)).data.status in ['diterima', 'selesai']));
+      }
+    }
+
+    // Chat: hanya pelanggan dan penyedia pada pesanan tersebut.
+    match /chats/{bookingId}/messages/{mid} {
+      function member() {
+        let b = get(/databases/$(database)/documents/bookings/$(bookingId)).data;
+        return signedIn() && (b.customerId == request.auth.uid || b.providerId == request.auth.uid);
+      }
+      allow read: if member();
+      allow create: if member() && request.resource.data.senderId == request.auth.uid;
+    }
+
+    // Notifikasi: hanya dibaca/diubah pemiliknya. (Idealnya dibuat lewat Cloud Functions.)
+    match /notifications/{id} {
+      allow read, update: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn();
+    }
+
+    // Laporan pengguna: hanya bisa dibuat (dibaca admin lewat Console).
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.reporterId == request.auth.uid;
+    }
+  }
+}
